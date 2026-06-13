@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>梗场事故</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="mood-canvas" aria-hidden="true"></canvas>
+    <main class="app-shell">
+      <header class="topbar">
+        <section class="brand" aria-label="梗场事故">
+          <div class="brand-mark">爆</div>
+          <div>
+            <p class="eyebrow">同屏派对原型</p>
+            <h1>梗场事故</h1>
+          </div>
+        </section>
+        <section class="round-status" aria-live="polite">
+          <span id="phase-label">准备开局</span>
+          <strong id="score-leader">等待玩家</strong>
+        </section>
+      </header>
+
+      <section class="stage" id="setup-view">
+        <div class="panel setup-panel">
+          <div class="section-head">
+            <p class="eyebrow">Step 1</p>
+            <h2>拉人进场</h2>
+          </div>
+          <form id="player-form" class="inline-form">
+            <input
+              id="player-name"
+              type="text"
+              maxlength="12"
+              autocomplete="off"
+              placeholder="玩家昵称"
+              aria-label="玩家昵称"
+            />
+            <button type="submit">加入</button>
+          </form>
+          <div class="player-grid" id="player-list" aria-live="polite"></div>
+          <button class="primary-action" id="start-game" type="button">开始事故</button>
+        </div>
+
+        <div class="panel deck-panel">
+          <div class="section-head">
+            <p class="eyebrow">Step 2</p>
+            <h2>自制梗卡</h2>
+          </div>
+          <form id="card-form" class="card-form">
+            <input
+              id="card-title"
+              type="text"
+              maxlength="20"
+              placeholder="卡名，例如：甲方急了"
+              aria-label="卡名"
+            />
+            <textarea
+              id="card-prompt"
+              maxlength="120"
+              placeholder="写一个大家要接梗的场景"
+              aria-label="场景内容"
+            ></textarea>
+            <button type="submit">加入卡组</button>
+          </form>
+          <div class="deck-tools">
+            <button id="shuffle-deck" type="button">洗牌</button>
+            <button id="reset-deck" type="button">恢复默认</button>
+          </div>
+          <div class="deck-list" id="deck-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="stage hidden" id="role-view">
+        <div class="panel pass-panel">
+          <div class="section-head">
+            <p class="eyebrow">秘密发牌</p>
+            <h2 id="role-player-name">轮到谁看身份？</h2>
+          </div>
+          <div class="secret-card" id="secret-card">
+            <p>把设备递给当前玩家，然后点开。</p>
+            <button id="reveal-role" type="button">查看我的身份</button>
+          </div>
+          <button class="primary-action hidden" id="next-role" type="button">交给下一位</button>
+        </div>
+      </section>
+
+      <section class="stage hidden" id="play-view">
+        <div class="panel scene-panel">
+          <div class="scene-card">
+            <p class="eyebrow">本轮场景</p>
+            <h2 id="scene-title"></h2>
+            <p id="scene-prompt"></p>
+          </div>
+          <div class="twist-card">
+            <p class="eyebrow">全员混乱规则</p>
+            <strong id="twist-text"></strong>
+          </div>
+        </div>
+        <div class="panel answer-panel">
+          <div class="section-head">
+            <p class="eyebrow">接梗时间</p>
+            <h2 id="answer-player-name"></h2>
+          </div>
+          <form id="answer-form" class="answer-form">
+            <textarea
+              id="answer-input"
+              maxlength="120"
+              placeholder="写下你的回答，越像短视频名场面越好"
+              aria-label="本轮回答"
+            ></textarea>
+            <button class="primary-action" type="submit">锁定回答</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="stage hidden" id="vote-view">
+        <div class="panel vote-panel">
+          <div class="section-head">
+            <p class="eyebrow">全场公开处刑</p>
+            <h2>投出本轮爆梗</h2>
+          </div>
+          <div id="answer-list" class="answer-list"></div>
+        </div>
+        <div class="panel suspect-panel">
+          <div class="section-head">
+            <p class="eyebrow">隐藏身份</p>
+            <h2>谁是剪辑鬼才？</h2>
+          </div>
+          <div id="suspect-list" class="suspect-list"></div>
+          <button class="primary-action" id="finish-round" type="button">结算本轮</button>
+        </div>
+      </section>
+
+      <section class="stage hidden" id="result-view">
+        <div class="panel result-panel">
+          <p class="eyebrow">Round Clear</p>
+          <h2 id="result-title"></h2>
+          <p id="result-copy"></p>
+          <div id="scoreboard" class="scoreboard"></div>
+          <div class="result-actions">
+            <button class="primary-action" id="next-round" type="button">下一轮</button>
+            <button id="back-setup" type="button">回到设置</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
